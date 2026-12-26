@@ -1,27 +1,49 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>星川ユウヤのAI駆動型ダイエット | BODY JOURNAL</title>
 <meta name="description" content="星川ユウヤのAI駆動型ダイエット。体重・体脂肪率・筋肉量などの変化を、測定日時とグラフで公開しています。"><meta name="theme-color" content="#183e34"><link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="style.css"><script src="journal.js" defer></script><script src="app.js" defer></script>
 </head>
 <body class="public-journal">
 <main>
-<nav class="topbar"><a class="brand" href="#top"><span class="brand-mark">↗</span> BODY JOURNAL</a><span class="privacy">YUYA HOSHIKAWA</span></nav>
+<nav class="topbar" aria-label="ページ内ナビゲーション">
+<a class="brand" href="#top"><span class="brand-mark">↗</span> BODY JOURNAL</a>
+<div class="nav-links">
+<a href="#weight-section">体重推移</a>
+<a href="#past-weight">過去の体重</a>
+<a href="#body-section">体組成</a>
+<a href="#history-section">測定履歴</a>
+</div>
+<span class="privacy">YUYA HOSHIKAWA</span>
+</nav>
 <header id="top">
-<div><p class="eyebrow">星川ユウヤの AI駆動型ダイエット</p><h1>身体の変化を、<br><em>記録で見よう。</em></h1><p class="intro">AI駆動型ダイエットを始めました。<br>もしよろしければ、星川の体重を定期的にチェックしてみてください！</p></div>
-<div class="connection"><span class="status-dot"></span><span id="status">最新の記録を読み込んでいます</span><a class="profile-link" href="https://x.com/starriver0513" target="_blank" rel="noreferrer">X @starriver0513 ↗</a></div>
+<div>
+<p class="eyebrow">星川ユウヤの AI駆動型ダイエット</p>
+<h1>身体の変化を、<br><em>記録で見よう。</em></h1>
+<p class="intro">AI駆動型ダイエットを始めました。<br>もしよろしければ、星川の体重を定期的にチェックしてみてください！</p>
+</div>
+<div class="connection">
+<div class="status-pill"><span class="status-dot" aria-hidden="true"></span><span id="status">最新の記録を読み込んでいます</span></div>
+<a class="profile-link" href="https://x.com/starriver0513" target="_blank" rel="noreferrer">X @starriver0513 ↗</a>
+</div>
 </header>
 <div id="message" role="status"></div>
-<section class="journal-strip" aria-label="記録の概要"><div><small>記録開始</small><strong id="started">—</strong></div><div><small>体重の記録</small><strong id="weigh-ins">—</strong></div><div><small>保存している項目</small><strong id="metric-count">—</strong></div></section>
+<section class="journal-strip" aria-label="記録の概要">
+<div><small>記録開始</small><strong id="started">—</strong></div>
+<div><small>体重の記録</small><strong id="weigh-ins">—</strong></div>
+<div><small>保存している項目</small><strong id="metric-count">—</strong></div>
+</section>
 <section id="weight-section" class="section">
 <div class="section-heading"><div><p class="eyebrow">01 / WEIGHT STORY</p><h2>最初と、今を比べる。</h2></div><span class="tag">Withingsの全記録</span></div>
 <div id="empty" class="empty panel"><b>— kg</b><p>最初の測定データが届くと、ここから記録が始まります。</p></div>
 <div id="overview" hidden>
+<div class="weight-story-card">
 <div class="before-after"><div class="before"><p class="eyebrow">BEFORE / 最初の記録</p><div class="weight-value" id="first-weight">—</div><p id="first-date"></p></div><div class="comparison-arrow" aria-hidden="true">→</div><div class="after"><p class="eyebrow">NOW / 最新の記録</p><div class="weight-value" id="latest-weight">—</div><p id="latest-date"></p></div></div>
 <div class="change-strip"><div><small>記録開始からの変化</small><strong id="start-change">—</strong></div><div><small>前回の測定からの変化</small><strong id="previous-change">—</strong><span id="previous-date"></span></div><div><small>記録している期間</small><strong id="record-span">—</strong><span>最初と最新の測定日時の差</span></div></div>
-<div class="panel weight-chart-panel"><div class="chart-caption"><h3>体重の推移</h3><span id="weight-chart-caption" class="subtle"></span></div><div id="weight-chart"></div><p class="graph-note">点が1回の測定です。日付・時刻の間隔に沿って表示しています。</p></div>
+</div>
+<div class="panel weight-chart-panel"><div class="chart-caption"><h3>体重の推移</h3><span id="weight-chart-caption" class="subtle"></span></div><div id="weight-chart"></div><p class="graph-note">各点にカーソルを合わせるかタップすると、その回の測定日時と値を確認できます。</p></div>
 </div>
 </section>
 <section id="past-weight" class="section">
@@ -33,12 +55,12 @@
 <div id="metrics" class="metrics"></div>
 <p class="graph-note">各グラフの縦軸は、その項目の値に合わせた範囲です。増減は数値の変化を表し、良し悪しの判定ではありません。体脂肪率の差は「ポイント」で表示します。</p>
 </section>
-<section class="section panel history">
+<section id="history-section" class="section panel history">
 <div class="section-heading"><div><p class="eyebrow">04 / EXPLORE THE HISTORY</p><h2>測定履歴を、詳しく。</h2></div><div class="controls"><label>項目<select id="metric-select" aria-label="履歴の測定項目"><option value="1">体重</option></select></label><label>表示期間<select id="range" aria-label="履歴の表示期間"><option value="0">すべて</option><option value="7">7日</option><option value="30">30日</option><option value="90">90日</option></select></label></div></div>
 <div id="range-summary" class="range-summary"></div><div id="chart"></div>
 <div class="table-scroll"><table><thead><tr><th>測定日時</th><th>測定値</th><th>直前の記録との差</th><th>記録の種類</th></tr></thead><tbody id="history-body"></tbody></table></div><button id="show-more" class="secondary more" hidden>過去の記録をさらに表示</button>
 </section>
-<section class="panel routine section"><p class="eyebrow">KEEP GOING / 日々の変化を、このページに。</p><h2>測るたび、記録が積み重なる。</h2><p class="subtle">毎日8:00・20:00（日本時間）に新しい記録を確認し、このページを更新します。測定した日付・時刻は各グラフと履歴に表示しています。</p></section>
+<section class="panel routine section"><p class="eyebrow">KEEP GOING / 日々の変化を、このページに。</p><h2>測るたび、記録が積み重なる。</h2><p class="subtle">毎日定期的に新しい記録を確認し、このページを自動更新します。測定した日付・時刻は各グラフと履歴に表示しています。</p></section>
 <footer><span>BODY JOURNAL — YOUR RECORD, OVER TIME.</span><p>Withings APIが提供する測定項目と履歴を保存します。睡眠など別の機器のデータや、APIにないアプリ独自スコアは含まれません。「過去の体重」はWithings導入前の本人の手記録です。</p></footer>
 </main>
 </body></html>
